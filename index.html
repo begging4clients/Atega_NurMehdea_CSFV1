@@ -7,13 +7,16 @@
   <title>Portfolio</title>
   <meta name="description" content="Personal portfolio website built with HTML, CSS, JavaScript and JSON.">
 
+  <!-- Empty tab icon: stops the browser asking for a missing favicon.ico
+       (that request would show a 404 error in the console) -->
+  <link rel="icon" href="data:,">
+
   <!-- Google Fonts: Crimson Text (headings), Inter (body), Anonymous Pro (typewriter stamps) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&display=swap">
 
   <!-- Our own styles (relative path so it works on GitHub Pages) -->
-  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -223,43 +226,57 @@
           <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
 
+        <!-- Three independent columns on desktop: photo | profile | goals -->
         <div class="about-grid">
-          <!-- Framed profile photo -->
+          <!-- LEFT: framed profile photo -->
           <div class="about-id">
             <div class="photo id-photo" data-image="profile" data-placeholder="profile"></div>
             <p class="meta">ID : 2026-02</p>
           </div>
 
-          <!-- "Student : Profile" fields -->
-          <div class="about-fields">
-            <h3 class="label">Student : Profile</h3>
-            <dl class="fields">
-              <div class="field"><dt>Name:</dt><dd data-field="fullName"></dd></div>
-              <div class="field"><dt>Role:</dt><dd data-field="role"></dd></div>
-              <!-- JavaScript fills these two from the "interests" array -->
-              <div class="field"><dt>Interest:</dt><dd id="interest-main"></dd></div>
-              <div class="field"><dt>Also likes:</dt><dd id="interest-extra"></dd></div>
-            </dl>
+          <!-- MIDDLE: profile fields, introduction, background -->
+          <div class="about-main">
+            <!-- "Student : Profile" fields -->
+            <div class="about-fields">
+              <h3 class="label">Student : Profile</h3>
+              <dl class="fields">
+                <div class="field"><dt>Name:</dt><dd data-field="fullName"></dd></div>
+                <div class="field"><dt>Role:</dt><dd data-field="role"></dd></div>
+                <!-- JavaScript fills these two from the "interests" array -->
+                <div class="field"><dt>Interest:</dt><dd id="interest-main"></dd></div>
+                <div class="field"><dt>Also likes:</dt><dd id="interest-extra"></dd></div>
+              </dl>
+            </div>
+
+            <!-- Boxed introduction with a black label -->
+            <div class="intro-box">
+              <h3 class="box-label">Introduction</h3>
+              <p data-field="introduction"></p>
+            </div>
+
+            <!-- Background on lined notebook paper with a pink tab -->
+            <div class="background-box">
+              <h3 class="box-label box-label-pink">Background</h3>
+              <p data-field="background"></p>
+            </div>
           </div>
 
-          <!-- Boxed introduction with a black label -->
-          <div class="intro-box">
-            <h3 class="box-label">Introduction</h3>
-            <p data-field="introduction"></p>
+          <!-- RIGHT: goals card and taped photo -->
+          <div class="about-side">
+            <!-- Goals checklist card: JavaScript creates one <li> per goal
+                 and writes the "1 / 4 done" progress -->
+            <div class="about-goals goals-card">
+              <div class="goals-head">
+                <h3 class="goals-title">Goals</h3>
+                <span class="goals-progress" id="goals-progress"></span>
+              </div>
+              <ul class="goals" id="goals-list"></ul>
+              <div class="goals-meter" aria-hidden="true"><span class="goals-meter-fill" id="goals-meter-fill"></span></div>
+            </div>
+
+            <!-- Taped photo -->
+            <div class="photo taped about-photo" data-image="about" data-placeholder="photo 2"></div>
           </div>
-
-          <dl class="fields about-background">
-            <div class="field"><dt>Background:</dt><dd data-field="background"></dd></div>
-          </dl>
-
-          <!-- Goals checklist: JavaScript creates one <li> per goal -->
-          <div class="about-goals">
-            <h3 class="label">Goals</h3>
-            <ul class="goals" id="goals-list"></ul>
-          </div>
-
-          <!-- Taped photo -->
-          <div class="photo taped about-photo" data-image="about" data-placeholder="photo 2"></div>
         </div>
       </section>
 
@@ -338,25 +355,9 @@
             <a class="cta" id="mail-cta" href="#contact">send me a message <span aria-hidden="true">→</span></a>
           </div>
 
-          <!-- Taped photo and a second secret-file card -->
+          <!-- Taped photo -->
           <div class="contact-side">
             <div class="photo taped contact-photo" data-image="contact" data-placeholder="photo 6"></div>
-
-            <div class="secret-file" role="group" aria-label="Fun fact file">
-              <span class="folder-tab" aria-hidden="true">FUN FACT</span>
-              <div class="folder-back" aria-hidden="true"></div>
-              <div class="paper">
-                <p class="file-no">FILE <span class="file-current">01</span> / <span class="file-total">03</span></p>
-                <div class="redaction" aria-hidden="true"><i></i><i></i></div>
-                <p class="fact" aria-live="polite"></p>
-              </div>
-              <div class="pocket">
-                <span class="seal" aria-hidden="true">TOP SECRET</span>
-                <button type="button" class="secret-btn">
-                  <span class="secret-btn-text">declassify</span> <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>

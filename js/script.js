@@ -70,6 +70,24 @@ function fillPhoto(box, src, alt) {
   box.appendChild(img);
 }
 
+/**
+ * Make a link tick its checkbox when it is clicked.
+ * The same link can appear twice (social links on Home and in Contact),
+ * so every link with the same address gets ticked together.
+ */
+function tickWhenClicked(anchor) {
+  anchor.addEventListener("click", function () {
+    document.querySelectorAll("a[href]").forEach(function (link) {
+      if (link.getAttribute("href") === anchor.getAttribute("href")) {
+        const box = link.querySelector(".chk");
+        if (box) {
+          box.classList.add("chk-on");
+        }
+      }
+    });
+  });
+}
+
 /** Links to other websites open in a new tab; links inside the page do not. */
 function isExternal(url) {
   return /^https?:\/\//.test(url);
@@ -121,18 +139,28 @@ function renderGoals(goals) {
   const list = document.getElementById("goals-list");
   list.textContent = "";
 
-  goals.forEach(function (goal) {
-    const item = createEl("li", "goal");
+  let doneCount = 0;
+
+  goals.forEach(function (goal, index) {
+    const item = createEl("li", goal.done ? "goal is-done" : "goal");
     item.appendChild(createCheckbox(goal.done));
-    item.appendChild(createEl("span", "", goal.text));
+    item.appendChild(createEl("span", "goal-no", twoDigits(index + 1)));
+    item.appendChild(createEl("span", "goal-text", goal.text));
 
     // Screen readers cannot see the tick, so say it in words
     if (goal.done) {
       item.appendChild(createEl("span", "sr-only", " (done)"));
+      doneCount = doneCount + 1;
     }
 
     list.appendChild(item);
   });
+
+  // Progress: "1 / 4 done" and a small bar under the list
+  document.getElementById("goals-progress").textContent =
+    doneCount + " / " + goals.length + " done";
+  const percent = goals.length > 0 ? (doneCount / goals.length) * 100 : 0;
+  document.getElementById("goals-meter-fill").style.width = percent + "%";
 }
 
 
@@ -148,7 +176,7 @@ function renderSocialLinks(links) {
   lists.forEach(function (list) {
     list.textContent = "";
 
-    links.forEach(function (link, index) {
+    links.forEach(function (link) {
       const item = document.createElement("li");
       const anchor = createEl("a", "social-link", link.label + ": ");
       anchor.href = link.url;
@@ -159,8 +187,9 @@ function renderSocialLinks(links) {
         anchor.appendChild(createEl("span", "sr-only", "(opens in a new tab)"));
       }
 
-      // As in the design, only the first link's box is ticked
-      anchor.appendChild(createCheckbox(index === 0));
+      // The box starts empty and gets ticked once the link is clicked
+      anchor.appendChild(createCheckbox(false));
+      tickWhenClicked(anchor);
 
       item.appendChild(anchor);
       list.appendChild(item);
@@ -175,15 +204,23 @@ function renderSkills(categories) {
   const container = document.getElementById("skills-list");
   container.textContent = "";
 
-  // One column per category...
-  categories.forEach(function (category) {
-    const group = createEl("div", "skill-group");
-    group.appendChild(createEl("h3", "label", category.category + " : Parameter"));
+  // One card per category...
+  categories.forEach(function (category, categoryIndex) {
+    const group = createEl("article", "skill-group");
+
+    // Black header strip: "PARAMETER No. 01" and the category name
+    const head = createEl("div", "skill-head");
+    head.appendChild(createEl("span", "skill-no", "PARAMETER No. " + twoDigits(categoryIndex + 1)));
+    head.appendChild(createEl("h3", "skill-cat", category.category));
+    group.appendChild(head);
+
+    let total = 0; // to work out the average at the end
 
     // ...and one row per skill inside it
     category.items.forEach(function (skill) {
       // Keep the level between 0 and 100 even if the JSON has a typo
       const level = Math.min(100, Math.max(0, Number(skill.level) || 0));
+      total = total + level;
 
       const row = createEl("div", "skill");
       row.appendChild(createEl("span", "skill-name", skill.name));
@@ -199,6 +236,12 @@ function renderSkills(categories) {
 
       group.appendChild(row);
     });
+
+    // Tilted stamp with the category's average level
+    if (category.items.length > 0) {
+      const average = Math.round(total / category.items.length);
+      group.appendChild(createEl("p", "stamp skill-avg", "AVG " + average + "%"));
+    }
 
     container.appendChild(group);
   });
@@ -234,9 +277,10 @@ function renderProjects(projects) {
     });
     card.appendChild(tags);
 
-    // "check ☑" link to the project
-    const link = createEl("a", "project-link", "check ");
+    // "view project ☐" link – the box ticks once it has been clicked
+    const link = createEl("a", "project-link", "view project ");
     link.href = project.link;
+    tickWhenClicked(link);
     // Extra words for screen readers so the link makes sense on its own
     link.appendChild(createEl("span", "sr-only", project.title + " "));
     if (isExternal(project.link)) {
@@ -244,7 +288,7 @@ function renderProjects(projects) {
       link.rel = "noopener noreferrer";
       link.appendChild(createEl("span", "sr-only", "(opens in a new tab) "));
     }
-    link.appendChild(createCheckbox(true));
+    link.appendChild(createCheckbox(false));
     card.appendChild(link);
 
     container.appendChild(card);
