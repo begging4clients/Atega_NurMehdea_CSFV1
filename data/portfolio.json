@@ -1,0 +1,205 @@
+
+{
+  "personalInfo": {
+    "fullName": "Nur-Mehdea Atega",
+    "nickname": "Dea",
+    "role": "IT Student & Aspiring Creative Technologist",
+    "tagline": "made of daydreams.",
+    "cta": {
+      "text": "view my projects",
+      "link": "#projects"
+    },
+    "introduction": "Hi! I'm Dea, a third-year Information Technology student with a passion for creativity, design, and technology. I enjoy expressing my ideas through creative projects, exploring front-end development, and bringing visual concepts to life. I also love collaborating with others, sharing ideas, and working together as a team because I believe the best things can come from different perspectives. I'm continuously learning, growing, and looking forward to exploring more of what technology has to offer, especially in web development and game creation.",
+    "background": "I'm currently pursuing a Bachelor of Science in Information Technology at Caraga State University. Throughout my studies, I've explored programming, web development, databases, and computer vision. I've developed a particular interest in front-end development because I enjoy the creative process of designing and building user-facing experiences. I'm also interested in exploring game development and discovering new ways to combine technology with creativity.",
+    "interests": [
+      "Front-End Development & Web Design",
+      "Digital Art & Visual Design",
+      "Game Development & Interactive Experiences",
+      "Problem-Solving & Learning New Skills"
+    ],
+    "goals": [
+      {
+        "text": "Build a foundation in information technology through hands-on academic projects.",
+        "done": true
+      },
+      {
+        "text": "Explore game development and learn how to bring imaginative worlds and ideas to life.",
+        "done": false
+      },
+      {
+        "text": "Gain real-world experience and become more confident in my technical abilities.",
+        "done": false
+      },
+      {
+        "text": "Eat more delicious food, play more fun games.",
+        "done": false
+      }
+    ],
+    "images": {
+      "profile": {
+        "src": "images/profile.jpg",
+        "alt": "Profile photo of Dea"
+      },
+      "portrait": {
+        "src": "images/portrait.jpg",
+        "alt": "Portrait photo of Dea"
+      },
+      "sticker": {
+        "src": "images/sticker.jpg",
+        "alt": "Casual sticker-style photo of Dea"
+      },
+      "about": {
+        "src": "images/about.jpg",
+        "alt": "Photo of Dea working on a creative or technology project"
+      },
+      "contact": {
+        "src": "images/contact.jpg",
+        "alt": "Casual photo of Dea for the contact section"
+      }
+    }
+  },
+  "skills": [
+    {
+      "category": "Front-End Development",
+      "items": [
+        {
+          "name": "HTML & CSS",
+          "level": 98
+        },
+        {
+          "name": "JavaScript",
+          "level": 35
+        },
+        {
+          "name": "Responsive Web Design",
+          "level": 60
+        }
+      ]
+    },
+    {
+      "category": "Back-End & Database",
+      "items": [
+        {
+          "name": "SQL",
+          "level": 23
+        },
+        {
+          "name": "MySQL",
+          "level": 40
+        },
+        {
+          "name": "Relational Database Fundamentals",
+          "level": 60
+        }
+      ]
+    },
+    {
+      "category": "Soft Skills",
+      "items": [
+        {
+          "name": "Team Collaboration",
+          "level": 85
+        },
+        {
+          "name": "Organization & Planning",
+          "level": 80
+        },
+        {
+          "name": "Adaptability & Willingness to Learn",
+          "level": 95
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "PALDO Digital Banking",
+      "description": "A collaborative digital banking web application featuring account management, fund transfers, bill payments, transaction history, and savings goals. I work on the backend with my partner, designing and developing RESTful API services using NestJS and PostgreSQL while coordinating with the frontend pair for system integration.",
+      "image": "",
+      "imageAlt": "",
+      "technologies": [
+        "NestJS",
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "TypeORM",
+        "REST API",
+        "JWT Authentication"
+      ],
+      "link": ""
+    },
+    {
+      "title": "Character Showcase Website",
+      "description": "A themed website created using HTML and CSS, centered around a favorite anime or television character. It features information about the character, visual elements, and a creative layout designed to highlight their personality and story.",
+      "image": "",
+      "imageAlt": "",
+      "technologies": [
+        "HTML",
+        "CSS"
+      ],
+      "link": "https://begging4clients.github.io/ITE10-Final-Project/"
+    },
+    {
+      "title": "Personal Profile Website",
+      "description": "A two-page personal profile website built using Nuxt.js and Tailwind CSS. The website features a homepage with a short introduction, profile picture, and welcome message, alongside a dedicated profile page showcasing personal information, educational background, skills, interests, and hobbies. It also includes navigation links connecting both pages.",
+      "image": "",
+      "imageAlt": "",
+      "technologies": [
+        "Nuxt.js",
+        "Vue.js",
+        "Tailwind CSS"
+      ],
+      "link": "https://begging4clients.github.io/NUXT-PersonalProfile/"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology (BSIT)",
+      "startYear": "2024",
+      "endYear": "Present",
+      "description": "Currently a third-year student exploring programming, web development, database management, and other areas of information technology."
+    },
+    {
+      "institution": "University of Cebu",
+      "program": "Science, Technology, Engineering, and Mathematics (STEM)",
+      "startYear": "2018",
+      "endYear": "2020",
+      "description": "Explored the fundamentals of science and technology, with exposure to robotics and excellence in academic research and research writing."
+    },
+    {
+      "institution": "Cabadbaran City National High School",
+      "program": "Science, Technology, and Engineering (STE)",
+      "startYear": "2014",
+      "endYear": "2018",
+      "description": "Participated in the STE program and was actively involved in campus journalism, gaining experience in writing, communication, and creative expression."
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/begging4clients"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/dea-atega-680962452/"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/unm.diagnosed"
+    }
+  ],
+  "contact": {
+    "message": "There's always room for new ideas, little projects, and unexpected adventures. If something here caught your interest, don't be shy. I'd love to hear from you!",
+    "email": "ariganuri@gmail.com"
+  },
+  "QuickNotes": [
+    "God knew I would be too powerful if I had an attention span.",
+    "A little perfectionist when it comes to creative projects.",
+    "I'm more likely to finish a game quest than my school requirements ; ?! :(",
+    "I love playing Genshin Impact and farming primogems like it's a full-time job"
+  ],
+  "footer": {
+    "imageCredits": "Personal photos and project screenshots belong to Dea."
+  }
+}

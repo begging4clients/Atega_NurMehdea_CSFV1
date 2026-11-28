@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- JavaScript replaces this title with "[Full Name] | Portfolio" after the JSON loads -->
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio website built with HTML, CSS, JavaScript and JSON.">
+
+  <!-- Google Fonts: Crimson Text (headings), Inter (body), Anonymous Pro (typewriter stamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&display=swap">
+
+  <!-- Our own styles (relative path so it works on GitHub Pages) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- "is-loading" hides the content until the JSON arrives. JavaScript removes it. -->
+<body class="is-loading">
+
+  <!-- Lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ SIDE TAB STRIP (desktop only, decorative) ============ -->
+  <div class="side-strip" aria-hidden="true">
+    <span class="side-strip-label">Portfolio</span>
+    <!-- JavaScript updates this number while you scroll -->
+    <span class="side-strip-number" id="side-number">01</span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <!-- Brand: nickname + pink dot. The nickname comes from the JSON. -->
+    <a class="brand" href="#home">
+      <span data-field="nickname"></span><span class="brand-dot" aria-hidden="true">.</span>
+    </a>
+
+    <!-- Main navigation (desktop). Links point to section ids. -->
+    <nav class="main-nav" aria-label="Main">
+      <ul class="main-nav-list">
+        <li><a class="nav-link" href="#home"><span class="nav-no">01</span>home</a></li>
+        <li><a class="nav-link" href="#about"><span class="nav-no">02</span>about</a></li>
+        <li><a class="nav-link" href="#skills"><span class="nav-no">03</span>skills</a></li>
+        <li><a class="nav-link" href="#projects"><span class="nav-no">04</span>projects</a></li>
+        <li><a class="nav-link" href="#education"><span class="nav-no">05</span>education</a></li>
+        <li><a class="nav-link" href="#contact"><span class="nav-no">06</span>contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Square theme button. CSS shows the moon in light mode and the sun in dark mode. -->
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20 15A9 9 0 019 4a8 8 0 1011 11z"/>
+      </svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ============ BOTTOM DOCK (tablet and phone only) ============ -->
+  <nav class="dock" aria-label="Sections">
+    <ul class="dock-list">
+      <li>
+        <a class="dock-link" href="#home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+          <span>home</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock-link" href="#about">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0"/></svg>
+          <span>about</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock-link" href="#skills">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>
+          <span>skills</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock-link" href="#projects">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h7l2 2h9v11H3z"/></svg>
+          <span>projects</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock-link" href="#education">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>education</span>
+        </a>
+      </li>
+      <li>
+        <a class="dock-link" href="#contact">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
+          <span>contact</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main id="main" tabindex="-1">
+
+    <!-- Loading / error message. JavaScript changes the text if loading fails. -->
+    <p class="status" id="status" role="status">Loading portfolio…</p>
+
+    <!-- Fallback if JavaScript is turned off -->
+    <noscript>
+      <p class="status">This portfolio needs JavaScript to load its content. Please turn JavaScript on.</p>
+    </noscript>
+
+    <!-- Everything below is hidden by CSS until the JSON has loaded -->
+    <div class="content">
+
+      <!-- ===================== 01 HOME ===================== -->
+      <section class="hero" id="home" aria-label="Home">
+
+        <!-- LEFT COLUMN -->
+        <div class="hero-left">
+
+          <!-- White "NAME LOGO" card with a paperclip -->
+          <div class="logo-card">
+            <svg class="clip" viewBox="0 0 30 80" aria-hidden="true" focusable="false">
+              <path d="M8 22v40a8 8 0 0016 0V14a11 11 0 00-22 0v48"/>
+            </svg>
+            <p class="label">NAME LOGO:</p>
+            <!-- Decorative logo (the name is already read out elsewhere) -->
+            <div class="logo" aria-hidden="true">
+              <span class="logo-nick" data-field="nickname"></span>
+              <span class="logo-full" data-field="fullName"></span>
+            </div>
+            <!-- JavaScript puts the sticker <img> inside this box -->
+            <div class="photo sticker" data-image="sticker" data-placeholder="photo 1"></div>
+            <p class="meta">FILE NAME : portfolio-2026</p>
+          </div>
+
+          <!-- Big title over the graph grid and pink block -->
+          <div class="big-title">
+            <div class="graph-grid" aria-hidden="true"></div>
+            <div class="pink-block" aria-hidden="true"></div>
+            <span class="big-no" aria-hidden="true">#01</span>
+            <h1 class="big-heading">Portfolio <br>Profile</h1>
+            <span class="hello" aria-hidden="true">hello?</span>
+            <!-- Hand-drawn circle and arrow. Two paths so they can draw one after another. -->
+            <svg class="scribble" viewBox="0 0 460 120" aria-hidden="true" focusable="false">
+              <path class="scribble-circle" pathLength="1" d="M130 12C60 -2 6 28 14 56s88 38 140 18 22-52-30-58"/>
+              <path class="scribble-arrow" pathLength="1" d="M150 78c60 50 200 40 292-34m-22 2 24-4-6 24"/>
+            </svg>
+          </div>
+
+          <!-- Full name and tagline beside a thick black bar -->
+          <div class="name-field">
+            <p class="label-small">NAME.</p>
+            <h2 class="full-name" data-field="fullName"></h2>
+            <p class="tagline" data-field="tagline"></p>
+          </div>
+
+          <!-- Social links: JavaScript creates one <li> per item in "socialLinks" -->
+          <ul class="socials" id="home-socials"></ul>
+
+          <!-- Call-to-action: text and link come from personalInfo.cta in the JSON -->
+          <a class="cta" id="home-cta" href="#projects"><span id="home-cta-text"></span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="hero-right">
+          <div class="dashes dashes-wide" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <!-- Framed portrait with tape and stamp -->
+          <div class="print">
+            <p class="label">PHOTO : 2026-01</p>
+            <div class="frame">
+              <div class="photo portrait" data-image="portrait" data-placeholder="main portrait (your photo)"></div>
+            </div>
+            <span class="tape" aria-hidden="true"></span>
+            <span class="stamp stamp-photo" aria-hidden="true">No. 2026</span>
+          </div>
+
+          <!-- Occupation with big blue handwriting -->
+          <div class="occupation">
+            <p class="label">OCCUPATION</p>
+            <p class="occupation-role" data-field="role"></p>
+          </div>
+
+          <p class="confirm">
+            check <span class="chk chk-on" aria-hidden="true"></span>
+            <span class="confirm-gap">confirmation</span>
+            <span class="confirm-name" data-field="nickname"></span>
+          </p>
+
+          <!-- Secret-file fun-fact card (starts closed). script.js controls it. -->
+          <div class="secret-file" role="group" aria-label="Fun fact file">
+            <span class="folder-tab" aria-hidden="true">FUN FACT</span>
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="paper">
+              <p class="file-no">FILE <span class="file-current">01</span> / <span class="file-total">03</span></p>
+              <div class="redaction" aria-hidden="true"><i></i><i></i></div>
+              <!-- Empty until the fact is revealed. aria-live reads it out when it appears. -->
+              <p class="fact" aria-live="polite"></p>
+            </div>
+            <div class="pocket">
+              <span class="seal" aria-hidden="true">TOP SECRET</span>
+              <button type="button" class="secret-btn">
+                <span class="secret-btn-text">declassify</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="page-no" aria-hidden="true">(01/06)</p>
+      </section>
+
+      <!-- ===================== 02 ABOUT ===================== -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">02</span>
+          <h2 class="section-title" id="about-title">About</h2>
+          <span class="section-script" aria-hidden="true">who am I?</span>
+          <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Framed profile photo -->
+          <div class="about-id">
+            <div class="photo id-photo" data-image="profile" data-placeholder="profile"></div>
+            <p class="meta">ID : 2026-02</p>
+          </div>
+
+          <!-- "Student : Profile" fields -->
+          <div class="about-fields">
+            <h3 class="label">Student : Profile</h3>
+            <dl class="fields">
+              <div class="field"><dt>Name:</dt><dd data-field="fullName"></dd></div>
+              <div class="field"><dt>Role:</dt><dd data-field="role"></dd></div>
+              <!-- JavaScript fills these two from the "interests" array -->
+              <div class="field"><dt>Interest:</dt><dd id="interest-main"></dd></div>
+              <div class="field"><dt>Also likes:</dt><dd id="interest-extra"></dd></div>
+            </dl>
+          </div>
+
+          <!-- Boxed introduction with a black label -->
+          <div class="intro-box">
+            <h3 class="box-label">Introduction</h3>
+            <p data-field="introduction"></p>
+          </div>
+
+          <dl class="fields about-background">
+            <div class="field"><dt>Background:</dt><dd data-field="background"></dd></div>
+          </dl>
+
+          <!-- Goals checklist: JavaScript creates one <li> per goal -->
+          <div class="about-goals">
+            <h3 class="label">Goals</h3>
+            <ul class="goals" id="goals-list"></ul>
+          </div>
+
+          <!-- Taped photo -->
+          <div class="photo taped about-photo" data-image="about" data-placeholder="photo 2"></div>
+        </div>
+      </section>
+
+      <!-- ===================== 03 SKILLS ===================== -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">03</span>
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <span class="section-script" aria-hidden="true">parameter</span>
+          <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <!-- JavaScript creates one column per skill category -->
+        <div class="skills-grid" id="skills-list"></div>
+      </section>
+
+      <!-- ===================== 04 PROJECTS ===================== -->
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">04</span>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <span class="section-script" aria-hidden="true">recommendation</span>
+          <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <!-- JavaScript creates one <article> per project -->
+        <div class="projects-grid" id="projects-list"></div>
+      </section>
+
+      <!-- ===================== 05 EDUCATION ===================== -->
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">05</span>
+          <h2 class="section-title" id="education-title">Education</h2>
+          <span class="section-script" aria-hidden="true">record</span>
+          <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <!-- JavaScript creates one <article> per education record -->
+        <div class="education-list" id="education-list"></div>
+      </section>
+
+      <!-- ===================== 06 CONTACT ===================== -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">06</span>
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <span class="section-script" aria-hidden="true">say hello</span>
+          <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- White "MESSAGE SLIP" with a paperclip -->
+          <div class="message-slip">
+            <svg class="clip" viewBox="0 0 30 80" aria-hidden="true" focusable="false">
+              <path d="M8 22v40a8 8 0 0016 0V14a11 11 0 00-22 0v48"/>
+            </svg>
+            <h3 class="label">MESSAGE SLIP</h3>
+            <p class="contact-message" id="contact-message"></p>
+
+            <dl class="fields">
+              <div class="field">
+                <dt>Email:</dt>
+                <dd>
+                  <span id="contact-email"></span>
+                  <button type="button" class="copy-btn" id="copy-email">copy</button>
+                  <!-- Small stamp shown for a moment after copying -->
+                  <span class="copied-stamp" id="copied-stamp" hidden>copied ✓</span>
+                </dd>
+              </div>
+            </dl>
+            <!-- Invisible message for screen readers ("Email copied" / error) -->
+            <p class="sr-only" id="copy-status" aria-live="polite"></p>
+
+            <!-- Same social links again, rendered from the same JSON array -->
+            <ul class="socials" id="contact-socials"></ul>
+
+            <!-- JavaScript sets href="mailto:..." from contact.email -->
+            <a class="cta" id="mail-cta" href="#contact">send me a message <span aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- Taped photo and a second secret-file card -->
+          <div class="contact-side">
+            <div class="photo taped contact-photo" data-image="contact" data-placeholder="photo 6"></div>
+
+            <div class="secret-file" role="group" aria-label="Fun fact file">
+              <span class="folder-tab" aria-hidden="true">FUN FACT</span>
+              <div class="folder-back" aria-hidden="true"></div>
+              <div class="paper">
+                <p class="file-no">FILE <span class="file-current">01</span> / <span class="file-total">03</span></p>
+                <div class="redaction" aria-hidden="true"><i></i><i></i></div>
+                <p class="fact" aria-live="polite"></p>
+              </div>
+              <div class="pocket">
+                <span class="seal" aria-hidden="true">TOP SECRET</span>
+                <button type="button" class="secret-btn">
+                  <span class="secret-btn-text">declassify</span> <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.content -->
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p class="footer-name" data-field="fullName"></p>
+    <!-- JavaScript writes the current year -->
+    <p>© <span id="year"></span></p>
+    <p id="image-credits"></p>
+    <a class="back-top" id="back-to-top" href="#home">back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <!-- "defer" runs the script after the HTML has been read -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
