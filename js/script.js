@@ -1,25 +1,15 @@
-/* =====================================================================
-   IT 110 Portfolio – script.js
-   Step 4: load data/portfolio.json and build the page from it.
-
-   How it works (JSON → fetch → DOM):
-   1. loadPortfolio() asks the browser to fetch the JSON file.
-   2. It checks the answer (response.ok), then turns the text into a
-      JavaScript object with response.json().
-   3. renderPortfolio() passes each part of that object to a small
-      render function (skills, projects, education, ...).
-   4. Each render function loops over its array and creates elements
-      with document.createElement + textContent.
-   If anything fails, the catch block shows a readable error message.
-   ===================================================================== */
-
 "use strict"; // catches common mistakes (e.g. using a variable we never declared)
 
 // Path to the JSON file. Relative, so it also works on GitHub Pages.
 const DATA_URL = "data/portfolio.json";
 
-// The loaded data is kept here so step 5's features (fun facts) can use it.
+// The loaded data is kept here so the features (fun facts) can use it.
 let portfolioData = null;
+
+/** True if the visitor's system asks for less motion. Checked each time. */
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 
 /* ============ SMALL HELPERS ============ */
@@ -311,7 +301,7 @@ function renderContact(contact) {
 }
 
 // Only the counters are set here. The facts themselves stay out of the
-// page until someone presses "declassify" (step 5).
+// page until someone presses "declassify" (see setupFunFacts below).
 function renderFunFactCounters(funFacts) {
   document.querySelectorAll(".file-total").forEach(function (element) {
     element.textContent = twoDigits(funFacts.length);
@@ -363,6 +353,358 @@ function showError(message) {
 }
 
 
+/* =====================================================================
+   PART B – FEATURES AND ANIMATIONS
+   ===================================================================== */
+
+
+/* ============ 1. DARK MODE TOGGLE ============ */
+
+const THEME_KEY = "portfolio-theme"; // name of the saved setting
+
+/** Switch the page to "light" or "dark" and update the button. */
+function applyTheme(theme) {
+  const button = document.getElementById("theme-toggle");
+
+  if (theme === "dark") {
+    document.documentElement.dataset.theme = "dark"; // <html data-theme="dark">
+    button.setAttribute("aria-label", "Switch to light mode");
+  } else {
+    delete document.documentElement.dataset.theme;
+    button.setAttribute("aria-label", "Switch to dark mode");
+  }
+  // The moon/sun icon swap is done by CSS (style.css section 5).
+}
+
+/** Remember the choice. localStorage can fail (e.g. private mode), so try/catch. */
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    // Not saved – the toggle still works for this visit.
+  }
+}
+
+function loadSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Toggle the theme. With the View Transitions API the new theme spreads
+ * in a circle from the button ("ink wipe"). Without it – or when reduced
+ * motion is on – the theme simply switches instantly.
+ */
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  const nextTheme = isDark ? "light" : "dark";
+
+  function switchTheme() {
+    applyTheme(nextTheme);
+    saveTheme(nextTheme);
+  }
+
+  if (!document.startViewTransition || prefersReducedMotion()) {
+    switchTheme();
+    return;
+  }
+
+  // Centre of the button = where the ink circle starts
+  const rect = document.getElementById("theme-toggle").getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  // Radius big enough to reach the furthest corner of the screen
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // The browser takes a picture of the old page, runs switchTheme,
+  // then lets us animate the new page on top of the old picture.
+  const transition = document.startViewTransition(switchTheme);
+
+  transition.ready
+    .then(function () {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            "circle(0px at " + x + "px " + y + "px)",
+            "circle(" + radius + "px at " + x + "px " + y + "px)"
+          ]
+        },
+        {
+          duration: 650,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    })
+    .catch(function () {
+      // If the animation cannot run, the theme has still switched.
+    });
+}
+
+function setupThemeToggle() {
+  // Use the saved theme from last visit (light if nothing saved)
+  applyTheme(loadSavedTheme() === "dark" ? "dark" : "light");
+  document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+}
+
+
+/* ============ 2. ACTIVE NAVIGATION ============ */
+
+/**
+ * IntersectionObserver tells us when a section crosses a line across the
+ * middle of the screen. That section's links get highlighted in the header
+ * and the dock, and the side strip shows its number.
+ */
+function setupActiveNav() {
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".nav-link, .dock-link");
+  const sideNumber = document.getElementById("side-number");
+
+  function setActive(id) {
+    links.forEach(function (link) {
+      const isMatch = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    // Section number for the side strip: position in the page, 1-based
+    const index = Array.from(sections).findIndex(function (section) {
+      return section.id === id;
+    });
+    sideNumber.textContent = twoDigits(index + 1);
+  }
+
+  setActive("home"); // start on Home
+
+  if (!("IntersectionObserver" in window)) {
+    return; // very old browser: Home stays highlighted, links still work
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    },
+    // Shrink the "viewport" to a thin band 40%–45% from the top of the screen
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+
+  sections.forEach(function (section) {
+    observer.observe(section);
+  });
+}
+
+
+/* ============ 3. COPY EMAIL ============ */
+
+function setupCopyEmail() {
+  const button = document.getElementById("copy-email");
+  const stamp = document.getElementById("copied-stamp");
+  const status = document.getElementById("copy-status"); // read by screen readers
+  let hideTimer = null;
+
+  /** Show the stamp with some text, announce a message, hide after a while. */
+  function showStamp(stampText, announcement, milliseconds) {
+    stamp.textContent = stampText;
+    stamp.hidden = true;  // hide then show, so the press animation replays
+    void stamp.offsetWidth; // (forces the browser to notice the change)
+    stamp.hidden = false;
+    status.textContent = announcement;
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      stamp.hidden = true;
+      status.textContent = "";
+    }, milliseconds);
+  }
+
+  button.addEventListener("click", async function () {
+    const email = portfolioData.contact.email;
+
+    try {
+      // The Clipboard API only works on https or localhost
+      if (!navigator.clipboard) {
+        throw new Error("Clipboard API not available");
+      }
+      await navigator.clipboard.writeText(email);
+      showStamp("copied ✓", "Email address copied.", 2000);
+    } catch (error) {
+      // Copying was blocked or is not supported: say so, visibly and aloud
+      showStamp(
+        "copy failed – select the email",
+        "Copying failed. Please select the email address and copy it yourself.",
+        4000
+      );
+    }
+  });
+}
+
+
+/* ============ 4. BACK TO TOP ============ */
+
+function setupBackToTop() {
+  document.getElementById("back-to-top").addEventListener("click", function (event) {
+    event.preventDefault(); // we scroll ourselves instead of jumping
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+
+    // Move keyboard focus back to the top too (without a second jump)
+    document.querySelector(".brand").focus({ preventScroll: true });
+  });
+}
+
+
+/* ============ 5. SECRET-FILE FUN FACTS ============ */
+
+/**
+ * Each card works on its own:
+ * closed → press "declassify" → opened (fact shown)
+ * opened → press "next file"  → closes, moves to the next fact, closed again
+ * After the last fact it loops back to the first.
+ */
+function setupFunFacts() {
+  const facts = portfolioData.funFacts || [];
+  if (facts.length === 0) {
+    return; // cards are hidden by renderFunFactCounters
+  }
+
+  document.querySelectorAll(".secret-file").forEach(function (card) {
+    const button = card.querySelector(".secret-btn");
+    const buttonText = card.querySelector(".secret-btn-text");
+    const factText = card.querySelector(".fact");
+    const seal = card.querySelector(".seal");
+    const counter = card.querySelector(".file-current");
+
+    let index = 0;       // which fact this card is on
+    let isOpen = false;
+    let isBusy = false;  // ignore clicks while the paper is closing
+
+    function open() {
+      factText.textContent = facts[index]; // only now is the fact in the page
+      card.classList.add("is-open");       // CSS: paper up, bars wipe, stamp press
+      seal.textContent = "DECLASSIFIED";
+      buttonText.textContent = "next file";
+      isOpen = true;
+    }
+
+    function closeAndGoToNext() {
+      isBusy = true;
+      card.classList.remove("is-open");    // paper slides back, bars return
+      seal.textContent = "TOP SECRET";
+      buttonText.textContent = "declassify";
+
+      // Wait for the closing animation, then swap to the next file
+      const wait = prefersReducedMotion() ? 0 : 500;
+      setTimeout(function () {
+        factText.textContent = "";                 // hide the old fact again
+        index = (index + 1) % facts.length;        // % loops back to 0
+        counter.textContent = twoDigits(index + 1);
+        isOpen = false;
+        isBusy = false;
+      }, wait);
+    }
+
+    button.addEventListener("click", function () {
+      if (isBusy) {
+        return;
+      }
+      if (isOpen) {
+        closeAndGoToNext();
+      } else {
+        open();
+      }
+    });
+  });
+}
+
+
+/* ============ 6. SKILL BARS FILL ============ */
+
+/** Bars start empty and fill to their level the first time Skills is seen. */
+function setupSkillBars() {
+  const grid = document.getElementById("skills-list");
+
+  // No animation wanted (or not possible)? Bars simply stay full.
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  grid.classList.add("bars-ready"); // CSS: width 0
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      if (entries[0].isIntersecting) {
+        // Wait two frames so the browser paints the empty bars first
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            grid.classList.add("is-filled"); // CSS: grow to --level
+          });
+        });
+        observer.disconnect(); // only once
+      }
+    },
+    { threshold: 0.3 } // when 30% of the skills area is visible
+  );
+
+  observer.observe(grid);
+}
+
+
+/* ============ 7. EDUCATION STAMP PRESS ============ */
+
+/** Each numbered stamp presses down once when it scrolls into view. */
+function setupStamps() {
+  const list = document.getElementById("education-list");
+
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    return; // stamps just show normally
+  }
+
+  list.classList.add("stamps-ready"); // CSS: stamps wait, invisible
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-pressed"); // CSS: stamp-press animation
+          observer.unobserve(entry.target);         // only once
+        }
+      });
+    },
+    { threshold: 0.8 }
+  );
+
+  list.querySelectorAll(".record-stamp").forEach(function (stamp) {
+    observer.observe(stamp);
+  });
+}
+
+/** Features that need the JSON data, started after the page is built. */
+function setupFeatures() {
+  setupActiveNav();
+  setupCopyEmail();
+  setupFunFacts();
+  setupSkillBars();
+  setupStamps();
+}
+
+
 /* ============ FETCH THE JSON ============ */
 
 async function loadPortfolio() {
@@ -382,6 +724,7 @@ async function loadPortfolio() {
     portfolioData = data;
     renderPortfolio(data);
     showLoaded();
+    setupFeatures();
   } catch (error) {
     // Something went wrong: bad path, invalid JSON, or the page was
     // opened as a file instead of from a server.
@@ -394,5 +737,11 @@ async function loadPortfolio() {
   }
 }
 
+/* ============ START ============ */
+
 // The script tag uses "defer", so the HTML is ready when this runs.
+// These two do not need the JSON, so they work even if loading fails.
+setupThemeToggle();
+setupBackToTop();
+
 loadPortfolio();
