@@ -1576,35 +1576,87 @@ main {
 
 /* ============ 15. FOOTER ============ */
 
+/* Two rows:
+   1. name + year on the left, "back to top" on the right
+   2. a thin divider, then the image credits in small grey text */
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "name    year    top"
+    "credits credits credits";
   align-items: center;
-  gap: 10px 30px;
+  column-gap: 18px;
   margin-top: 34px;
-  padding: 22px var(--edge);
+  padding: 26px var(--edge) 24px;
   background: var(--footer);
   /* dark in both themes */
   color: #ffffff;
-  font-size: 13px;
-}
-
-.site-footer p {
-  font-size: 13px;
 }
 
 .footer-name {
-  font-weight: 700;
+  grid-area: name;
+  font: 700 24px/1.2 var(--font-serif);
 }
 
+/* "made by" in the handwriting font */
+.footer-made {
+  font: 400 24px var(--font-script);
+  color: #92bcff;
+  margin-right: 4px;
+}
+
+.footer-heart {
+  color: var(--hot);
+  font-size: 18px;
+}
+
+/* The "© 2026" paragraph */
+.footer-name+p {
+  grid-area: year;
+  font-size: 13px;
+  color: #bdb5bf;
+}
+
+/* Small pink-outlined button */
 .back-top {
+  grid-area: top;
+  justify-self: end;
   color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
+  border: 1.5px solid var(--hot);
+  padding: 7px 14px;
 }
 
 .back-top:hover {
-  text-decoration: underline;
+  background: var(--hot);
+  color: #201d22;
+}
+
+/* Credits under a thin divider, with a small pink label in front */
+#image-credits {
+  grid-area: credits;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #bdb5bf;
+}
+
+#image-credits::before {
+  content: "IMAGE CREDITS";
+  margin-right: 12px;
+  font: 700 10px var(--font-mono);
+  letter-spacing: 1.5px;
+  color: var(--hot);
+}
+
+/* No credits in the JSON? Hide the divider too. */
+#image-credits:empty {
+  display: none;
 }
 
 
@@ -1979,10 +2031,27 @@ body.is-error .to-top {
     padding: 26px 22px;
   }
 
-  /* --- Footer: centred and wrapped --- */
+  /* --- Footer: everything stacked and centred --- */
   .site-footer {
-    justify-content: center;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "name"
+      "year"
+      "top"
+      "credits";
+    row-gap: 6px;
+    justify-items: center;
     text-align: center;
+  }
+
+  .back-top {
+    justify-self: center;
+    margin-top: 10px;
+  }
+
+  #image-credits::before {
+    display: block;
+    margin: 0 0 4px;
   }
 }
 

@@ -104,9 +104,9 @@
   "projects": [
     {
       "title": "PALDO Digital Banking",
-      "description": "A collaborative digital banking web application featuring account management, fund transfers, bill payments, transaction history, and savings goals. I work on the backend with my partner, designing and developing RESTful API services using NestJS and PostgreSQL while coordinating with the frontend pair for system integration.",
-      "image": "",
-      "imageAlt": "",
+      "description": "A collaborative digital banking app with account management, fund transfers, bill payments, transaction history and savings goals. With my backend partner, I design and build its RESTful API using NestJS and PostgreSQL, and work with the frontend pair to integrate it. Screens shown were designed by the frontend team.",
+      "image": "images/project1.jpg",
+      "imageAlt": "PALDO banking app on three phone screens: a dashboard with a ₱60,730.75 balance and spending chart, a filterable transaction history, and the first step of a money transfer",
       "technologies": [
         "NestJS",
         "Node.js",
@@ -122,7 +122,7 @@
       "title": "Character Showcase Website",
       "description": "A themed website created using HTML and CSS, centered around a favorite anime or television character. It features information about the character, visual elements, and a creative layout designed to highlight their personality and story.",
       "image": "images/project2.png",
-      "imageAlt": "",
+      "imageAlt": "NIMA website home page with an illustrated white-haired swordswoman, the heading 'The Black Lotus', a short character description and a Learn More button",
       "technologies": [
         "HTML",
         "CSS"
@@ -133,7 +133,7 @@
       "title": "Personal Profile Website",
       "description": "A two-page personal profile website built using Nuxt.js and Tailwind CSS. The website features a homepage with a short introduction, profile picture, and welcome message, alongside a dedicated profile page showcasing personal information, educational background, skills, interests, and hobbies. It also includes navigation links connecting both pages.",
       "image": "images/project3.png",
-      "imageAlt": "",
+      "imageAlt": "Black-and-white personal profile page titled DEA! with a sketched portrait beside a black cat, an 'IT student' tag, a short bio and a view profile button",
       "technologies": [
         "Nuxt.js",
         "Vue.js",
@@ -190,6 +190,6 @@
     "I'm more likely to finish a game quest than my school requirements ; ?! :("
   ],
   "footer": {
-    "imageCredits": "Personal photos and project screenshots belong to Dea."
+  "imageCredits": "Personal photos and project screenshots belong to Dea. PALDO screens by the PALDO frontend team. NIMA artwork by RossDraws. Profile sketch by CHIMO."
   }
 }

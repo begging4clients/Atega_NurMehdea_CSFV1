@@ -151,10 +151,10 @@
           <div class="big-title">
             <div class="graph-grid" aria-hidden="true"></div>
             <div class="pink-block" aria-hidden="true"></div>
-            <span class="big-no" aria-hidden="true">#01</span>
+            <span class="big-no" aria-hidden="true">#071403</span>
             <!-- "[nickname]'s Dossier" – the nickname comes from the JSON -->
             <h1 class="big-heading"><span data-field="nickname"></span>&rsquo;s <br>Dossier</h1>
-            <span class="hello" aria-hidden="true">hello?</span>
+            <span class="hello" aria-hidden="true">heya!</span>
             <!-- Hand-drawn circle and arrow. Two paths so they can draw one after another. -->
             <svg class="scribble" viewBox="0 0 460 120" aria-hidden="true" focusable="false">
               <path class="scribble-circle" pathLength="1" d="M130 12C60 -2 6 28 14 56s88 38 140 18 22-52-30-58"/>
@@ -311,7 +311,7 @@
         <div class="section-head">
           <span class="section-no" aria-hidden="true">04</span>
           <h2 class="section-title" id="projects-title">Projects</h2>
-          <span class="section-script" aria-hidden="true">recommendation</span>
+          <span class="section-script" aria-hidden="true">highlights</span>
           <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <!-- JavaScript creates one <article> per project -->
@@ -399,7 +399,12 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <p class="footer-name" data-field="fullName"></p>
+    <!-- "made by [nickname] ♡" – the nickname comes from the JSON -->
+    <p class="footer-name">
+      <span class="footer-made">made by</span>
+      <span data-field="nickname"></span>
+      <span class="footer-heart" aria-hidden="true">♡</span>
+    </p>
     <!-- JavaScript writes the current year -->
     <p>© <span class="current-year"></span></p>
     <p id="image-credits"></p>
