@@ -3,31 +3,47 @@
   src: url("../fonts/texgyrechorus-mediumitalic.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
-  font-display: swap; /* show fallback text first, swap when the font arrives */
+  font-display: swap;
+  /* show fallback text first, swap when the font arrives */
 }
+
 
 /* ============ 2. COLOUR TOKENS ============ */
 
 /* Every colour is a CSS variable, so dark mode only has to change the
    variables – every rule below picks up the new values automatically. */
 :root {
-  --paper: #f5f4f5;   /* page background */
-  --white: #ffffff;   /* cards */
-  --ink: #2f2b30;     /* main text, black rules */
-  --soft: #625c64;    /* small grey text */
-  --rule: #bcb7be;    /* thin grey lines */
-  --pink: #ffd3ea;    /* pink blocks and tags */
-  --hot: #ff4fa3;     /* hot pink accents */
-  --accent: #c5145f;  /* pink text (links, ticks) */
-  --blue: #3a6db5;    /* handwriting blue */
+  --paper: #f5f4f5;
+  /* page background */
+  --white: #ffffff;
+  /* cards */
+  --ink: #2f2b30;
+  /* main text, black rules */
+  --soft: #625c64;
+  /* small grey text */
+  --rule: #bcb7be;
+  /* thin grey lines */
+  --pink: #ffd3ea;
+  /* pink blocks and tags */
+  --hot: #ff4fa3;
+  /* hot pink accents */
+  --accent: #c5145f;
+  /* pink text (links, ticks) */
+  --blue: #3a6db5;
+  /* handwriting blue */
 
   /* extra tokens taken from design-reference.html */
-  --ph: #f6c9df;                    /* photo placeholder pink */
+  --ph: #f6c9df;
+  /* photo placeholder pink */
   --ph-text: #2f2b30;
-  --grid: #d3d0d5;                  /* graph-paper lines */
-  --tape: rgba(95, 90, 98, 0.72);   /* grey tape */
-  --pocket: #ff86c0;                /* folder front pocket */
-  --seal: #4b0825;                  /* TOP SECRET stamp */
+  --grid: #d3d0d5;
+  /* graph-paper lines */
+  --tape: rgba(95, 90, 98, 0.72);
+  /* grey tape */
+  --pocket: #ff86c0;
+  /* folder front pocket */
+  --seal: #4b0825;
+  /* TOP SECRET stamp */
   --shadow: rgba(0, 0, 0, 0.14);
 
   /* fonts with fallbacks */
@@ -37,9 +53,12 @@
   --font-mono: "Anonymous Pro", "Courier New", monospace;
 
   /* layout sizes */
-  --max: 1180px;        /* widest the content gets */
-  --gutter: 48px;       /* smallest space at the left/right edge */
-  --header-h: 70px;     /* header height */
+  --max: 1180px;
+  /* widest the content gets */
+  --gutter: 48px;
+  /* smallest space at the left/right edge */
+  --header-h: 70px;
+  /* header height */
   /* Space at each side: at least --gutter, more on wide screens so the
      content stays centred. (100% = the width of the element using it.) */
   --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
@@ -76,7 +95,8 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box; /* width includes padding and border */
+  box-sizing: border-box;
+  /* width includes padding and border */
   margin: 0;
   padding: 0;
 }
@@ -98,10 +118,13 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
-  padding-left: 30px; /* room for the side strip on desktop */
+  padding-left: 30px;
+  /* room for the side strip on desktop */
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-serif);
   font-weight: 700;
   line-height: 1.1;
@@ -265,7 +288,8 @@ main {
 .photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* fill the box without stretching */
+  object-fit: cover;
+  /* fill the box without stretching */
 }
 
 /* JavaScript adds .is-missing if the image cannot load */
@@ -366,7 +390,8 @@ main {
 }
 
 .field dd {
-  overflow-wrap: anywhere; /* long emails/words wrap instead of overflowing */
+  overflow-wrap: anywhere;
+  /* long emails/words wrap instead of overflowing */
 }
 
 
@@ -388,7 +413,8 @@ main {
 }
 
 .side-strip span {
-  writing-mode: vertical-rl; /* text runs top to bottom */
+  writing-mode: vertical-rl;
+  /* text runs top to bottom */
   font: 600 11px var(--font-sans);
   border-top: 1px solid var(--rule);
   padding: 22px 8px;
@@ -639,7 +665,8 @@ main {
   position: absolute;
   left: 5.9%;
   top: 6.9%;
-  font-size: 104px;   /* fallback for old browsers */
+  font-size: 104px;
+  /* fallback for old browsers */
   font-size: 20.4cqi;
   line-height: 0.84;
   letter-spacing: -0.4cqi;
@@ -788,7 +815,8 @@ main {
   position: relative;
   padding-top: 14px;
   margin-top: 18px;
-  isolation: isolate; /* keeps the z-index layers inside this card */
+  isolation: isolate;
+  /* keeps the z-index layers inside this card */
 }
 
 .folder-tab {
@@ -814,10 +842,12 @@ main {
 .paper {
   position: relative;
   z-index: 1;
-  display: grid; /* bars and fact share one grid cell (see below) */
+  display: grid;
+  /* bars and fact share one grid cell (see below) */
   min-height: 130px;
   margin: 0 22px 0 18px;
-  padding: 12px 18px 44px; /* bottom padding keeps text above the pocket */
+  padding: 12px 18px 44px;
+  /* bottom padding keeps text above the pocket */
   background: var(--white);
   border: 1px solid var(--rule);
   transform: rotate(-2deg);
@@ -846,11 +876,12 @@ main {
   height: 13px;
   margin-top: 14px;
   background: var(--ink);
-  transform-origin: right; /* bars shrink towards the right when wiped */
+  transform-origin: right;
+  /* bars shrink towards the right when wiped */
   transition: transform 0.5s ease 0.25s;
 }
 
-.redaction i + i {
+.redaction i+i {
   width: 68%;
   margin-top: 9px;
 }
@@ -900,11 +931,13 @@ main {
 
 /* --- Opened state (JavaScript adds .is-open) --- */
 .secret-file.is-open .paper {
-  transform: translateY(-12px) rotate(1deg); /* paper slides up */
+  transform: translateY(-12px) rotate(1deg);
+  /* paper slides up */
 }
 
 .secret-file.is-open .redaction i {
-  transform: scaleX(0); /* bars wipe away */
+  transform: scaleX(0);
+  /* bars wipe away */
 }
 
 .secret-file.is-open .fact {
@@ -982,12 +1015,30 @@ main {
   align-items: start;
 }
 
-.about-id     { grid-area: id; }
-.about-fields { grid-area: fields; }
-.intro-box    { grid-area: intro; }
-.about-background { grid-area: bg; }
-.about-goals  { grid-area: goals; margin-bottom: 22px; }
-.about-photo  { grid-area: photo; }
+.about-id {
+  grid-area: id;
+}
+
+.about-fields {
+  grid-area: fields;
+}
+
+.intro-box {
+  grid-area: intro;
+}
+
+.about-background {
+  grid-area: bg;
+}
+
+.about-goals {
+  grid-area: goals;
+  margin-bottom: 22px;
+}
+
+.about-photo {
+  grid-area: photo;
+}
 
 .id-photo {
   height: 290px;
@@ -1140,7 +1191,8 @@ main {
 /* "check ☑" link */
 .project-link {
   display: block;
-  margin-top: auto;   /* push to the bottom of the card */
+  margin-top: auto;
+  /* push to the bottom of the card */
   padding-top: 8px;
   border-top: 1px solid var(--rule);
   text-align: right;
@@ -1277,7 +1329,8 @@ main {
   gap: 10px 30px;
   margin-top: 34px;
   padding: 22px var(--edge);
-  background: #201d22; /* stays dark in both themes */
+  background: #201d22;
+  /* stays dark in both themes */
   color: #ffffff;
   font-size: 13px;
 }
@@ -1312,12 +1365,18 @@ main {
 }
 
 .scribble .scribble-arrow {
-  animation-delay: 1.1s; /* arrow draws after the circle */
+  animation-delay: 1.1s;
+  /* arrow draws after the circle */
 }
 
 @keyframes draw-line {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Stamp press: starts big and see-through, lands in place */
@@ -1326,26 +1385,16 @@ main {
     opacity: 0;
     scale: 1.8;
   }
+
   60% {
     opacity: 1;
     scale: 0.92;
   }
+
   to {
     opacity: 1;
     scale: 1;
   }
-}
-
-/* Ink theme wipe: JavaScript grows a circle on the new page image.
-   These lines switch off the browser's default cross-fade. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  z-index: 1;
 }
 
 
@@ -1360,7 +1409,8 @@ main {
   /* No side strip on tablet/phone */
   body {
     padding-left: 0;
-    padding-bottom: 110px; /* room so the dock never covers content */
+    padding-bottom: 110px;
+    /* room so the dock never covers content */
   }
 
   .side-strip,
@@ -1419,7 +1469,8 @@ main {
   .hero {
     display: flex;
     flex-direction: column;
-    align-items: stretch; /* items fill the width (desktop used "start") */
+    align-items: stretch;
+    /* items fill the width (desktop used "start") */
     padding-bottom: 30px;
   }
 
@@ -1428,16 +1479,50 @@ main {
     display: contents;
   }
 
-  .logo-card    { order: 1; margin-bottom: 6px; }
-  .big-title    { order: 2; margin-inline: auto; }
-  .dashes-wide  { display: none; }
-  .print        { order: 3; margin: 8px clamp(8px, 10vw, 80px) 14px; }
-  .occupation   { order: 4; }
-  .confirm      { order: 5; }
-  .name-field   { order: 6; margin-top: 6px; }
-  .hero .socials { order: 7; }
-  .hero .cta    { order: 8; }
-  .hero .secret-file { order: 9; margin-top: 30px; }
+  .logo-card {
+    order: 1;
+    margin-bottom: 6px;
+  }
+
+  .big-title {
+    order: 2;
+    margin-inline: auto;
+  }
+
+  .dashes-wide {
+    display: none;
+  }
+
+  .print {
+    order: 3;
+    margin: 8px clamp(8px, 10vw, 80px) 14px;
+  }
+
+  .occupation {
+    order: 4;
+  }
+
+  .confirm {
+    order: 5;
+  }
+
+  .name-field {
+    order: 6;
+    margin-top: 6px;
+  }
+
+  .hero .socials {
+    order: 7;
+  }
+
+  .hero .cta {
+    order: 8;
+  }
+
+  .hero .secret-file {
+    order: 9;
+    margin-top: 30px;
+  }
 
   .page-no {
     order: 10;
@@ -1641,6 +1726,7 @@ main {
 /* If the visitor's system asks for less motion, skip every animation
    and transition and show the final state straight away. */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
