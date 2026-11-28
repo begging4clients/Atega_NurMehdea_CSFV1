@@ -40,12 +40,12 @@ A personal portfolio designed like an editorial profile sheet or case file: off-
 
 **Desktop**
 
-![Desktop view](images/screenshot-desktop.png)
+![Full Desktop Light mode view](images/fullsize-screenshot-desktop-light.png)
+
+![Full Desktop Dark mode view](images/fullsize-screenshot-desktop-dark.png)
 
 **Mobile**
 
-![Mobile view](images/screenshot-mobile.png)
+![Full Mobile Light mode view](images/fullsize-screenshot-mobile-light.png)
 
-![Full Desktop Light mode view](images/fullsize-screenshot-desktop.png)
-
-![Full Desktop Dark mode view](images/darkmode-full.png)
+![Full Mobile Dark mode view](images/fullsize-screenshot-mobile-dark.png)
