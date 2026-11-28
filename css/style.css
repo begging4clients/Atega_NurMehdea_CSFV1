@@ -45,6 +45,8 @@
   --seal: #4b0825;
   /* TOP SECRET stamp */
   --shadow: rgba(0, 0, 0, 0.14);
+  --footer: #201d22;
+  /* footer bar (dark in both themes) */
 
   /* fonts with fallbacks */
   --font-serif: "Crimson Text", Georgia, "Times New Roman", serif;
@@ -66,25 +68,29 @@
   color-scheme: light;
 }
 
-/* Charcoal dark theme. JavaScript sets data-theme="dark" on <html>. */
+/* True black dark theme. JavaScript sets data-theme="dark" on <html>. */
 :root[data-theme="dark"] {
-  --paper: #1c1a1e;
-  --white: #27242a;
-  --ink: #f4eff4;
-  --soft: #bdb5bf;
-  --rule: #59535d;
-  --pink: #6d2a50;
-  --hot: #ff62ad;
-  --accent: #ff8cc4;
-  --blue: #92bcff;
+  --paper: #0b0b0c;
+  /* near-black page */
+  --white: #161618;
+  /* cards */
+  --ink: #ffffff;
+  /* white text and rules */
+  --soft: #b9b9bf;
+  --rule: #3a3a40;
+  --pink: #5c1f40;
+  --hot: #ff4fa3;
+  --accent: #ff86c0;
+  --blue: #8ab8ff;
 
-  --ph: #4c3647;
-  --ph-text: #f4eff4;
-  --grid: #46414b;
-  --tape: rgba(170, 163, 175, 0.55);
+  --ph: #3a2433;
+  --ph-text: #ffffff;
+  --grid: #2a2a2f;
+  --tape: rgba(190, 190, 200, 0.4);
   --pocket: #a8346f;
   --seal: #ffffff;
-  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --footer: #000000;
 
   color-scheme: dark;
 }
@@ -1518,8 +1524,8 @@ main {
   gap: 10px 30px;
   margin-top: 34px;
   padding: 22px var(--edge);
-  background: #201d22;
-  /* stays dark in both themes */
+  background: var(--footer);
+  /* dark in both themes */
   color: #ffffff;
   font-size: 13px;
 }
