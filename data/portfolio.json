@@ -40,11 +40,11 @@
     "images": {
       "profile": {
         "src": "images/portrait.jpeg",
-        "alt": "Profile photo of Dea"
+        "alt": "Dea smiling in clear glasses and a cream T-shirt, outdoors on a sunny day with blue sky and tropical plants behind her"
       },
       "portrait": {
         "src": "images/profile.jpeg",
-        "alt": "Portrait photo of Dea"
+        "alt": "Close-up of Dea grinning playfully at the camera with Decolsin medication between her teeth, wearing a navy top."
       }
     }
   },
