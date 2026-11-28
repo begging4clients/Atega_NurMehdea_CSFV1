@@ -125,20 +125,26 @@
         <!-- LEFT COLUMN -->
         <div class="hero-left">
 
-          <!-- White "NAME LOGO" card with a paperclip -->
-          <div class="logo-card">
-            <svg class="clip" viewBox="0 0 30 80" aria-hidden="true" focusable="false">
-              <path d="M8 22v40a8 8 0 0016 0V14a11 11 0 00-22 0v48"/>
-            </svg>
-            <p class="label">NAME LOGO:</p>
-            <!-- Decorative logo (the name is already read out elsewhere) -->
-            <div class="logo" aria-hidden="true">
-              <span class="logo-nick" data-field="nickname"></span>
-              <span class="logo-full" data-field="fullName"></span>
+          <!-- Washi-taped "ADMIT ONE" ticket stub (decoration) -->
+          <div class="ticket" aria-hidden="true">
+            <span class="washi"></span>
+            <div class="ticket-main">
+              <p class="ticket-kicker">ADMIT ONE</p>
+              <p class="ticket-title">Portfolio viewing</p>
+              <dl class="ticket-details">
+                <div><dt>GUEST</dt><dd>you</dd></div>
+                <div><dt>SEAT</dt><dd>front row</dd></div>
+                <!-- JavaScript writes the current year into .current-year -->
+                <div><dt>YEAR</dt><dd class="current-year"></dd></div>
+              </dl>
             </div>
-            <!-- JavaScript puts the sticker <img> inside this box -->
-            <div class="photo sticker" data-image="sticker" data-placeholder="photo 1"></div>
-            <p class="meta">FILE NAME : portfolio-2026</p>
+            <!-- Tear-off stub: JavaScript adds one punch hole per section and
+                 punches it when you scroll into that section -->
+            <div class="ticket-stub">
+              <span class="ticket-holes"></span>
+            </div>
+            <!-- Pressed onto the ticket once every section has been visited -->
+            <span class="ticket-stamp">ADMITTED</span>
           </div>
 
           <!-- Big title over the graph grid and pink block -->
@@ -146,7 +152,8 @@
             <div class="graph-grid" aria-hidden="true"></div>
             <div class="pink-block" aria-hidden="true"></div>
             <span class="big-no" aria-hidden="true">#01</span>
-            <h1 class="big-heading">Portfolio <br>Profile</h1>
+            <!-- "[nickname]'s Dossier" – the nickname comes from the JSON -->
+            <h1 class="big-heading"><span data-field="nickname"></span>&rsquo;s <br>Dossier</h1>
             <span class="hello" aria-hidden="true">hello?</span>
             <!-- Hand-drawn circle and arrow. Two paths so they can draw one after another. -->
             <svg class="scribble" viewBox="0 0 460 120" aria-hidden="true" focusable="false">
@@ -175,12 +182,13 @@
 
           <!-- Framed portrait with tape and stamp -->
           <div class="print">
-            <p class="label">PHOTO : 2026-01</p>
+            <p class="label">FIG. 1 — that's me</p>
             <div class="frame">
               <div class="photo portrait" data-image="portrait" data-placeholder="main portrait (your photo)"></div>
             </div>
             <span class="tape" aria-hidden="true"></span>
-            <span class="stamp stamp-photo" aria-hidden="true">No. 2026</span>
+            <!-- Stamp text comes from personalInfo.stampText in the JSON -->
+            <span class="stamp stamp-photo" aria-hidden="true" data-field="stampText"></span>
           </div>
 
           <!-- Occupation with big blue handwriting -->
@@ -195,20 +203,24 @@
             <span class="confirm-name" data-field="nickname"></span>
           </p>
 
-          <!-- Secret-file fun-fact card (starts closed). script.js controls it. -->
-          <div class="secret-file" role="group" aria-label="Fun fact file">
-            <span class="folder-tab" aria-hidden="true">FUN FACT</span>
-            <div class="folder-back" aria-hidden="true"></div>
-            <div class="paper">
-              <p class="file-no">FILE <span class="file-current">01</span> / <span class="file-total">03</span></p>
-              <div class="redaction" aria-hidden="true"><i></i><i></i></div>
-              <!-- Empty until the fact is revealed. aria-live reads it out when it appears. -->
+          <!-- Stack of sticky notes for the fun facts. script.js controls it:
+               first click peels the cover note, each click after that
+               flips to the next fact. -->
+          <div class="sticky-stack" role="group" aria-label="Fun facts">
+            <span class="note note-back note-back-2" aria-hidden="true"></span>
+            <span class="note note-back note-back-1" aria-hidden="true"></span>
+            <div class="note note-front">
+              <span class="note-tape" aria-hidden="true"></span>
+              <p class="note-head">
+                FUN FACT
+                <span class="note-count"><span class="file-current">01</span> / <span class="file-total">03</span></span>
+              </p>
+              <!-- Shown until the first peel -->
+              <p class="note-cover">Things you probably didn't need to know:</p>
+              <!-- Empty until revealed. aria-live reads the fact out when it appears. -->
               <p class="fact" aria-live="polite"></p>
-            </div>
-            <div class="pocket">
-              <span class="seal" aria-hidden="true">TOP SECRET</span>
-              <button type="button" class="secret-btn">
-                <span class="secret-btn-text">declassify</span> <span aria-hidden="true">→</span>
+              <button type="button" class="note-btn">
+                <span class="note-btn-text">peel to reveal</span> <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>
@@ -231,7 +243,8 @@
           <!-- LEFT: framed profile photo -->
           <div class="about-id">
             <div class="photo id-photo" data-image="profile" data-placeholder="profile"></div>
-            <p class="meta">ID : 2026-02</p>
+            <!-- ID number comes from personalInfo.idNumber in the JSON -->
+            <p class="meta">ID : <span data-field="idNumber"></span></p>
           </div>
 
           <!-- MIDDLE: profile fields, introduction, background -->
@@ -242,10 +255,14 @@
               <dl class="fields">
                 <div class="field"><dt>Name:</dt><dd data-field="fullName"></dd></div>
                 <div class="field"><dt>Role:</dt><dd data-field="role"></dd></div>
-                <!-- JavaScript fills these two from the "interests" array -->
-                <div class="field"><dt>Interest:</dt><dd id="interest-main"></dd></div>
-                <div class="field"><dt>Also likes:</dt><dd id="interest-extra"></dd></div>
               </dl>
+
+              <!-- Interests as chips. JavaScript creates one chip per item
+                   in the "interests" array. -->
+              <div class="interests">
+                <p class="chip-label">Interests</p>
+                <ul class="chips" id="interests-list"></ul>
+              </div>
             </div>
 
             <!-- Boxed introduction with a black label -->
@@ -254,14 +271,14 @@
               <p data-field="introduction"></p>
             </div>
 
-            <!-- Background on lined notebook paper with a pink tab -->
+            <!-- Background: quiet block with a thin grey rule -->
             <div class="background-box">
-              <h3 class="box-label box-label-pink">Background</h3>
+              <h3 class="quiet-label">Background</h3>
               <p data-field="background"></p>
             </div>
           </div>
 
-          <!-- RIGHT: goals card and taped photo -->
+          <!-- RIGHT: goals card -->
           <div class="about-side">
             <!-- Goals checklist card: JavaScript creates one <li> per goal
                  and writes the "1 / 4 done" progress -->
@@ -273,9 +290,6 @@
               <ul class="goals" id="goals-list"></ul>
               <div class="goals-meter" aria-hidden="true"><span class="goals-meter-fill" id="goals-meter-fill"></span></div>
             </div>
-
-            <!-- Taped photo -->
-            <div class="photo taped about-photo" data-image="about" data-placeholder="photo 2"></div>
           </div>
         </div>
       </section>
@@ -325,6 +339,8 @@
           <div class="dashes" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
 
+        <!-- Two columns: the message slip, and beside it the end ticket
+             (stacked on tablet and phone) -->
         <div class="contact-grid">
           <!-- White "MESSAGE SLIP" with a paperclip -->
           <div class="message-slip">
@@ -355,9 +371,25 @@
             <a class="cta" id="mail-cta" href="#contact">send me a message <span aria-hidden="true">→</span></a>
           </div>
 
-          <!-- Taped photo -->
+          <!-- End ticket. It is punched together with the Home ticket, so the
+               "ADMITTED" stamp lands right where you are at the end. -->
           <div class="contact-side">
-            <div class="photo taped contact-photo" data-image="contact" data-placeholder="photo 6"></div>
+            <div class="ticket ticket-end" aria-hidden="true">
+              <span class="washi"></span>
+              <div class="ticket-main">
+                <p class="ticket-kicker">ADMIT ONE</p>
+                <p class="ticket-title">Thanks for visiting</p>
+                <dl class="ticket-details">
+                  <div><dt>GUEST</dt><dd>you</dd></div>
+                  <div><dt>STOPS</dt><dd>01 – 06</dd></div>
+                  <div><dt>YEAR</dt><dd class="current-year"></dd></div>
+                </dl>
+              </div>
+              <div class="ticket-stub">
+                <span class="ticket-holes"></span>
+              </div>
+              <span class="ticket-stamp">ADMITTED</span>
+            </div>
           </div>
         </div>
       </section>
@@ -369,10 +401,16 @@
   <footer class="site-footer">
     <p class="footer-name" data-field="fullName"></p>
     <!-- JavaScript writes the current year -->
-    <p>© <span id="year"></span></p>
+    <p>© <span class="current-year"></span></p>
     <p id="image-credits"></p>
     <a class="back-top" id="back-to-top" href="#home">back to top <span aria-hidden="true">↑</span></a>
   </footer>
+
+  <!-- Floating "back to top" button. Hidden on Home, appears once you scroll down. -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span class="to-top-text" aria-hidden="true">top</span>
+  </button>
 
   <!-- "defer" runs the script after the HTML has been read -->
   <script src="js/script.js" defer></script>

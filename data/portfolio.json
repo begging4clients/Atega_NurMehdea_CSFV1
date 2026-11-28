@@ -9,8 +9,10 @@
       "text": "view my projects",
       "link": "#projects"
     },
-    "introduction": "Hi! I'm Dea, a third-year Information Technology student with a passion for creativity, design, and technology. I enjoy expressing my ideas through creative projects, exploring front-end development, and bringing visual concepts to life. I also love collaborating with others, sharing ideas, and working together as a team because I believe the best things can come from different perspectives. I'm continuously learning, growing, and looking forward to exploring more of what technology has to offer, especially in web development and game creation.",
-    "background": "I'm currently pursuing a Bachelor of Science in Information Technology at Caraga State University. Throughout my studies, I've explored programming, web development, databases, and computer vision. I've developed a particular interest in front-end development because I enjoy the creative process of designing and building user-facing experiences. I'm also interested in exploring game development and discovering new ways to combine technology with creativity.",
+    "idNumber": "241-03054",
+    "stampText": "7-14-23",
+    "introduction": "Hi! I'm Dea, a third-year Information Technology student with a passion for creativity, design, and technology. I enjoy expressing my ideas through creative projects. I also love collaborating with others, sharing ideas, and working together as a team.",
+    "background": "Throughout my studies, I've explored programming, web development, databases, and computer vision. I've always loved front-end development because I enjoy the creative process of designing and building user-facing experiences.",
     "interests": [
       "Front-End Development & Web Design",
       "Digital Art & Visual Design",
@@ -194,11 +196,10 @@
     "email": "ariganuri@gmail.com"
   },
   "funFacts": [
-    "God knew I would be too powerful if I had an attention span.",
-    "A little perfectionist when it comes to creative projects.",
-    "I LOVE HORROR!",
-    "I'm more likely to finish a game quest than my school requirements ; ?! :(",
-    "I love playing Genshin Impact and farming primogems like it's a full-time job"
+    "I LOVE HORROR!", 
+    "I love playing Genshin Impact and farming primogems is my full-time job (I wish)",
+    "I'm a little perfectionist when it comes to creative projects.",
+    "I'm more likely to finish a game quest than my school requirements ; ?! :("
   ],
   "footer": {
     "imageCredits": "Personal photos and project screenshots belong to Dea."

@@ -1,3 +1,29 @@
+/* =====================================================================
+   IT 110 Portfolio – script.js
+
+   PART A – load data/portfolio.json and build the page from it.
+   PART B – interactive features and animations:
+     1. Dark mode toggle
+     2. Active navigation (header, dock and side strip)
+        + ticket punch holes and "ADMITTED" stamp
+     3. Copy email
+     4. Back to top (footer link + floating button)
+     5. Sticky-note fun facts (+ peel animation)
+     6. Skill bars fill (animation)
+     7. Education stamp press (animation)
+   (The drawn "hello?" arrow is pure CSS – see style.css section 16.)
+
+   How part A works (JSON → fetch → DOM):
+   1. loadPortfolio() asks the browser to fetch the JSON file.
+   2. It checks the answer (response.ok), then turns the text into a
+      JavaScript object with response.json().
+   3. renderPortfolio() passes each part of that object to a small
+      render function (skills, projects, education, ...).
+   4. Each render function loops over its array and creates elements
+      with document.createElement + textContent.
+   If anything fails, the catch block shows a readable error message.
+   ===================================================================== */
+
 "use strict"; // catches common mistakes (e.g. using a variable we never declared)
 
 // Path to the JSON file. Relative, so it also works on GitHub Pages.
@@ -121,18 +147,20 @@ function renderPersonalInfo(info) {
   document.getElementById("home-cta-text").textContent = cta.text;
   document.getElementById("home-cta").href = cta.link;
 
-  // 5. Interests: first two after "Interest:", the rest after "Also likes:"
-  const interests = info.interests || [];
-  document.getElementById("interest-main").textContent = interests.slice(0, 2).join(", ");
-
-  const extra = interests.slice(2);
-  const extraField = document.getElementById("interest-extra");
-  extraField.textContent = extra.join(", ");
-  // Hide the "Also likes" row if there is nothing to show
-  extraField.parentElement.hidden = extra.length === 0;
+  // 5. Interests: one chip per item in the array
+  renderChips("interests-list", info.interests || []);
 
   // 6. Goals checklist
   renderGoals(info.goals || []);
+}
+
+/** Fill a <ul> with one <li class="chip"> per text. */
+function renderChips(listId, items) {
+  const list = document.getElementById(listId);
+  list.textContent = "";
+  items.forEach(function (text) {
+    list.appendChild(createEl("li", "chip", text));
+  });
 }
 
 function renderGoals(goals) {
@@ -205,12 +233,11 @@ function renderSkills(categories) {
   container.textContent = "";
 
   // One card per category...
-  categories.forEach(function (category, categoryIndex) {
+  categories.forEach(function (category) {
     const group = createEl("article", "skill-group");
 
-    // Black header strip: "PARAMETER No. 01" and the category name
+    // Black header strip with the category name
     const head = createEl("div", "skill-head");
-    head.appendChild(createEl("span", "skill-no", "PARAMETER No. " + twoDigits(categoryIndex + 1)));
     head.appendChild(createEl("h3", "skill-cat", category.category));
     group.appendChild(head);
 
@@ -345,7 +372,7 @@ function renderContact(contact) {
 }
 
 // Only the counters are set here. The facts themselves stay out of the
-// page until someone presses "declassify" (see setupFunFacts below).
+// page until someone peels the first sticky note (see setupFunFacts below).
 function renderFunFactCounters(funFacts) {
   document.querySelectorAll(".file-total").forEach(function (element) {
     element.textContent = twoDigits(funFacts.length);
@@ -354,15 +381,18 @@ function renderFunFactCounters(funFacts) {
     element.textContent = twoDigits(funFacts.length > 0 ? 1 : 0);
   });
 
-  // No facts in the JSON? Hide the fun-fact cards completely.
-  document.querySelectorAll(".secret-file").forEach(function (card) {
-    card.hidden = funFacts.length === 0;
+  // No facts in the JSON? Hide the sticky notes completely.
+  document.querySelectorAll(".sticky-stack").forEach(function (stack) {
+    stack.hidden = funFacts.length === 0;
   });
 }
 
 function renderFooter(footer) {
   document.getElementById("image-credits").textContent = footer.imageCredits || "";
-  document.getElementById("year").textContent = new Date().getFullYear();
+  // Current year in the footer and on the ticket stub
+  document.querySelectorAll(".current-year").forEach(function (element) {
+    element.textContent = new Date().getFullYear();
+  });
 }
 
 
@@ -466,6 +496,8 @@ function setupActiveNav() {
   const sideNumber = document.getElementById("side-number");
 
   function setActive(id) {
+    punchTicket(id); // mark this section as visited on the Home ticket
+
     links.forEach(function (link) {
       const isMatch = link.getAttribute("href") === "#" + id;
       link.classList.toggle("is-active", isMatch);
@@ -504,6 +536,53 @@ function setupActiveNav() {
   sections.forEach(function (section) {
     observer.observe(section);
   });
+}
+
+
+/* ============ 2b. TICKET PUNCH + STAMP ============ */
+
+/**
+ * Two tickets (top of Home, end of Contact) get one punch hole per
+ * section. Each time you scroll into a section (see setActive above),
+ * its hole is punched on both. When every section has been visited, the
+ * "ADMITTED" stamp presses onto both – usually while you are looking at
+ * the one at the end.
+ */
+const visitedSections = []; // ids of the sections seen so far
+
+function setupTicket() {
+  const sections = document.querySelectorAll("main section[id]");
+
+  // There are two tickets (top of Home and end of Contact).
+  // Each gets one hole per section, so adding a section adds a hole.
+  document.querySelectorAll(".ticket-holes").forEach(function (holes) {
+    holes.textContent = "";
+    sections.forEach(function (section) {
+      const hole = createEl("span", "ticket-hole");
+      hole.dataset.section = section.id;
+      holes.appendChild(hole);
+    });
+  });
+}
+
+function punchTicket(id) {
+  if (visitedSections.includes(id)) {
+    return; // already punched
+  }
+  visitedSections.push(id);
+
+  // Punch this section's hole on both tickets
+  document.querySelectorAll('.ticket-hole[data-section="' + id + '"]').forEach(function (hole) {
+    hole.classList.add("is-punched");
+  });
+
+  // All sections visited? Press the stamp on both tickets.
+  const total = document.querySelectorAll("main section[id]").length;
+  if (visitedSections.length === total) {
+    document.querySelectorAll(".ticket").forEach(function (ticket) {
+      ticket.classList.add("is-complete");
+    });
+  }
 }
 
 
@@ -554,8 +633,14 @@ function setupCopyEmail() {
 
 /* ============ 4. BACK TO TOP ============ */
 
+/**
+ * Two ways back up: the "back to top ↑" link in the footer, and a
+ * floating button that appears once Home has scrolled out of view.
+ */
 function setupBackToTop() {
-  document.getElementById("back-to-top").addEventListener("click", function (event) {
+  const floatingButton = document.getElementById("to-top");
+
+  function goToTop(event) {
     event.preventDefault(); // we scroll ourselves instead of jumping
 
     window.scrollTo({
@@ -565,69 +650,113 @@ function setupBackToTop() {
 
     // Move keyboard focus back to the top too (without a second jump)
     document.querySelector(".brand").focus({ preventScroll: true });
+  }
+
+  document.getElementById("back-to-top").addEventListener("click", goToTop);
+  floatingButton.addEventListener("click", goToTop);
+
+  // Show the floating button only when neither Home nor the footer is on
+  // screen (the footer already has its own "back to top" link).
+  const home = document.getElementById("home");
+  const footer = document.querySelector(".site-footer");
+  if (!("IntersectionObserver" in window)) {
+    floatingButton.classList.add("is-visible"); // old browser: always show it
+    return;
+  }
+
+  let homeIsVisible = true;
+  let footerIsVisible = false;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.target === home) {
+        homeIsVisible = entry.isIntersecting;
+      } else {
+        footerIsVisible = entry.isIntersecting;
+      }
+    });
+    floatingButton.classList.toggle("is-visible", !homeIsVisible && !footerIsVisible);
   });
+  observer.observe(home);
+  observer.observe(footer);
 }
 
 
-/* ============ 5. SECRET-FILE FUN FACTS ============ */
+/* ============ 5. STICKY-NOTE FUN FACTS ============ */
 
 /**
- * Each card works on its own:
- * closed → press "declassify" → opened (fact shown)
- * opened → press "next file"  → closes, moves to the next fact, closed again
- * After the last fact it loops back to the first.
+ * A stack of sticky notes:
+ * - At first the top note says "psst… a secret is stuck here".
+ * - First click: the note peels away and fact 1 appears.
+ * - Every click after that: the note flips away and the next fact appears.
+ * - After the last fact it loops back to the first.
  */
 function setupFunFacts() {
   const facts = portfolioData.funFacts || [];
   if (facts.length === 0) {
-    return; // cards are hidden by renderFunFactCounters
+    return; // the stack is hidden by renderFunFactCounters
   }
 
-  document.querySelectorAll(".secret-file").forEach(function (card) {
-    const button = card.querySelector(".secret-btn");
-    const buttonText = card.querySelector(".secret-btn-text");
-    const factText = card.querySelector(".fact");
-    const seal = card.querySelector(".seal");
-    const counter = card.querySelector(".file-current");
+  // Sticky-note colours the top note cycles through (see .note-c0, .note-c1...)
+  const COLOURS = 3;
 
-    let index = 0;       // which fact this card is on
-    let isOpen = false;
-    let isBusy = false;  // ignore clicks while the paper is closing
+  document.querySelectorAll(".sticky-stack").forEach(function (stack) {
+    const note = stack.querySelector(".note-front");
+    const button = stack.querySelector(".note-btn");
+    const buttonText = stack.querySelector(".note-btn-text");
+    const cover = stack.querySelector(".note-cover");
+    const factText = stack.querySelector(".fact");
+    const counter = stack.querySelector(".file-current");
 
-    function open() {
-      factText.textContent = facts[index]; // only now is the fact in the page
-      card.classList.add("is-open");       // CSS: paper up, bars wipe, stamp press
-      seal.textContent = "DECLASSIFIED";
-      buttonText.textContent = "next file";
-      isOpen = true;
-    }
+    let index = -1;      // -1 = still showing the cover note
+    let flips = 0;       // how many notes have been peeled (for the colour)
+    let isBusy = false;  // ignore clicks while a note is flipping
 
-    function closeAndGoToNext() {
-      isBusy = true;
-      card.classList.remove("is-open");    // paper slides back, bars return
-      seal.textContent = "TOP SECRET";
-      buttonText.textContent = "declassify";
+    note.classList.add("note-c0");
 
-      // Wait for the closing animation, then swap to the next file
-      const wait = prefersReducedMotion() ? 0 : 500;
-      setTimeout(function () {
-        factText.textContent = "";                 // hide the old fact again
-        index = (index + 1) % facts.length;        // % loops back to 0
-        counter.textContent = twoDigits(index + 1);
-        isOpen = false;
-        isBusy = false;
-      }, wait);
+    /** Put the next fact on the note (runs while the note is out of sight). */
+    function showNextFact() {
+      index = (index + 1) % facts.length;  // % loops back to 0
+      cover.hidden = true;
+      factText.textContent = facts[index]; // only now is this fact in the page
+      counter.textContent = twoDigits(index + 1);
+      buttonText.textContent = "next fact";
+
+      // Change the note colour each time, like a new note from the pad
+      flips = flips + 1;
+      for (let i = 0; i < COLOURS; i = i + 1) {
+        note.classList.remove("note-c" + i);
+      }
+      note.classList.add("note-c" + (flips % COLOURS));
     }
 
     button.addEventListener("click", function () {
       if (isBusy) {
         return;
       }
-      if (isOpen) {
-        closeAndGoToNext();
-      } else {
-        open();
+
+      // No animation wanted: just swap the text
+      if (prefersReducedMotion()) {
+        showNextFact();
+        return;
       }
+
+      // 1. Peel the top note away...
+      isBusy = true;
+      note.classList.add("is-peeling");
+
+      setTimeout(function () {
+        // 2. ...swap in the next fact while it is invisible...
+        showNextFact();
+        note.classList.remove("is-peeling");
+
+        // 3. ...and drop the "new" note onto the stack
+        note.classList.add("is-landing");
+        setTimeout(function () {
+          note.classList.remove("is-landing");
+          isBusy = false;
+        }, 350);
+      }, 350);
     });
   });
 }
@@ -696,6 +825,7 @@ function setupStamps() {
 
 /** Features that need the JSON data, started after the page is built. */
 function setupFeatures() {
+  setupTicket();      // must run before setupActiveNav, which punches it
   setupActiveNav();
   setupCopyEmail();
   setupFunFacts();
