@@ -1746,6 +1746,18 @@ body.is-error .to-top {
 }
 
 /* Stamp press: starts big and see-through, lands in place */
+/* Ink theme wipe: JavaScript grows a circle on the new page image.
+   These lines switch off the browser's default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
 @keyframes stamp-press {
   from {
     opacity: 0;
