@@ -393,58 +393,13 @@ function loadSavedTheme() {
   }
 }
 
-/**
- * Toggle the theme. With the View Transitions API the new theme spreads
- * in a circle from the button ("ink wipe"). Without it – or when reduced
- * motion is on – the theme simply switches instantly.
- */
+/** Toggle between light and dark, and remember the choice. */
 function toggleTheme() {
   const isDark = document.documentElement.dataset.theme === "dark";
   const nextTheme = isDark ? "light" : "dark";
 
-  function switchTheme() {
-    applyTheme(nextTheme);
-    saveTheme(nextTheme);
-  }
-
-  if (!document.startViewTransition || prefersReducedMotion()) {
-    switchTheme();
-    return;
-  }
-
-  // Centre of the button = where the ink circle starts
-  const rect = document.getElementById("theme-toggle").getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
-  // Radius big enough to reach the furthest corner of the screen
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  // The browser takes a picture of the old page, runs switchTheme,
-  // then lets us animate the new page on top of the old picture.
-  const transition = document.startViewTransition(switchTheme);
-
-  transition.ready
-    .then(function () {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            "circle(0px at " + x + "px " + y + "px)",
-            "circle(" + radius + "px at " + x + "px " + y + "px)"
-          ]
-        },
-        {
-          duration: 650,
-          easing: "ease-in-out",
-          pseudoElement: "::view-transition-new(root)"
-        }
-      );
-    })
-    .catch(function () {
-      // If the animation cannot run, the theme has still switched.
-    });
+  applyTheme(nextTheme);
+  saveTheme(nextTheme);
 }
 
 function setupThemeToggle() {
