@@ -1,29 +1,3 @@
-/* =====================================================================
-   IT 110 Portfolio – script.js
-
-   PART A – load data/portfolio.json and build the page from it.
-   PART B – interactive features and animations:
-     1. Dark mode toggle
-     2. Active navigation (header, dock and side strip)
-        + ticket punch holes and "ADMITTED" stamp
-     3. Copy email
-     4. Back to top (footer link + floating button)
-     5. Sticky-note fun facts (+ peel animation)
-     6. Skill bars fill (animation)
-     7. Education stamp press (animation)
-   (The drawn "hello?" arrow is pure CSS – see style.css section 16.)
-
-   How part A works (JSON → fetch → DOM):
-   1. loadPortfolio() asks the browser to fetch the JSON file.
-   2. It checks the answer (response.ok), then turns the text into a
-      JavaScript object with response.json().
-   3. renderPortfolio() passes each part of that object to a small
-      render function (skills, projects, education, ...).
-   4. Each render function loops over its array and creates elements
-      with document.createElement + textContent.
-   If anything fails, the catch block shows a readable error message.
-   ===================================================================== */
-
 "use strict"; // catches common mistakes (e.g. using a variable we never declared)
 
 // Path to the JSON file. Relative, so it also works on GitHub Pages.

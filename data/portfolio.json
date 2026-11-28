@@ -10,7 +10,7 @@
       "link": "#projects"
     },
     "idNumber": "241-03054",
-    "stampText": "7-14-23",
+    "stampText": "my meds",
     "introduction": "Hi! I'm Dea, a third-year Information Technology student with a passion for creativity, design, and technology. I enjoy expressing my ideas through creative projects. I also love collaborating with others, sharing ideas, and working together as a team.",
     "background": "Throughout my studies, I've explored programming, web development, databases, and computer vision. I've always loved front-end development because I enjoy the creative process of designing and building user-facing experiences.",
     "interests": [
@@ -39,24 +39,12 @@
     ],
     "images": {
       "profile": {
-        "src": "images/profile.jpg",
+        "src": "images/portrait.jpeg",
         "alt": "Profile photo of Dea"
       },
       "portrait": {
-        "src": "images/portrait.jpg",
+        "src": "images/profile.jpeg",
         "alt": "Portrait photo of Dea"
-      },
-      "sticker": {
-        "src": "images/sticker.jpg",
-        "alt": "Casual sticker-style photo of Dea"
-      },
-      "about": {
-        "src": "images/about.jpg",
-        "alt": "Photo of Dea working on a creative or technology project"
-      },
-      "contact": {
-        "src": "images/contact.jpg",
-        "alt": "Casual photo of Dea for the contact section"
       }
     }
   },
@@ -133,7 +121,7 @@
     {
       "title": "Character Showcase Website",
       "description": "A themed website created using HTML and CSS, centered around a favorite anime or television character. It features information about the character, visual elements, and a creative layout designed to highlight their personality and story.",
-      "image": "",
+      "image": "images/project2.png",
       "imageAlt": "",
       "technologies": [
         "HTML",
@@ -144,7 +132,7 @@
     {
       "title": "Personal Profile Website",
       "description": "A two-page personal profile website built using Nuxt.js and Tailwind CSS. The website features a homepage with a short introduction, profile picture, and welcome message, alongside a dedicated profile page showcasing personal information, educational background, skills, interests, and hobbies. It also includes navigation links connecting both pages.",
-      "image": "",
+      "image": "images/project3.png",
       "imageAlt": "",
       "technologies": [
         "Nuxt.js",
