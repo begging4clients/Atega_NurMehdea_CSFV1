@@ -107,7 +107,7 @@ function renderPersonalInfo(info) {
   });
 
   // 2. Browser tab title
-  document.title = info.fullName + " | Portfolio";
+  document.title = "Dea's Dossier";
 
   // 3. Every photo box with data-image="..." gets that image from personalInfo.images
   const images = info.images || {};
