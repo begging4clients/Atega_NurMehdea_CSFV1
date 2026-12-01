@@ -104,19 +104,11 @@
   "projects": [
     {
       "title": "PALDO Digital Banking",
-      "description": "A collaborative digital banking app with account management, fund transfers, bill payments, transaction history and savings goals. With my backend partner, I design and build its RESTful API using NestJS and PostgreSQL, and work with the frontend pair to integrate it. Screens shown were designed by the frontend team.",
+      "description": "A collaborative digital banking app with account management, fund transfers, bill payments, transaction history and savings goals. With my backend partner, I built its NestJS and PostgreSQL REST API (57 endpoints across 12 modules), with JWT login and refresh-token sessions, customer and admin roles, database migrations and seed data, and Swagger docs, then integrated it with the frontend team's app. Screens shown were designed by the frontend team."
       "image": "images/project1.jpg",
       "imageAlt": "PALDO banking app on three phone screens: a dashboard with a ₱60,730.75 balance and spending chart, a filterable transaction history, and the first step of a money transfer",
-      "technologies": [
-        "NestJS",
-        "Node.js",
-        "TypeScript",
-        "PostgreSQL",
-        "TypeORM",
-        "REST API",
-        "JWT Authentication"
-      ],
-      "link": "https://github.com/chin-cyber06/PALDO-digital-banking-system"
+      "technologies": ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "JWT Authentication", "REST API", "Swagger", "Jest"],
+      "link": "https://github.com/begging4clients/paldo-backend"
     },
     {
       "title": "Character Showcase Website",
